@@ -425,10 +425,10 @@ class BossBrick extends Brick {
         this.animations = {
             normal: {
                 frames: [
-                    "./images/enemy/Boss/normal1.webp",
-                    "./images/enemy/Boss/normal2.webp",
-                    "./images/enemy/Boss/normal3.webp",
-                    "./images/enemy/Boss/normal4.webp",
+                    "./images/enemy/boss/normal1.webp",
+                    "./images/enemy/boss/normal2.webp",
+                    "./images/enemy/boss/normal3.webp",
+                    "./images/enemy/boss/normal4.webp",
                 ],
                 frameDelay: 12,
                 currentFrame: 0,
@@ -436,8 +436,8 @@ class BossBrick extends Brick {
             },
             angry  : { 
                 frames:[
-                    "./images/enemy/Boss/angry1.webp",
-                    "./images/enemy/Boss/angry2.webp",
+                    "./images/enemy/boss/angry1.webp",
+                    "./images/enemy/boss/angry2.webp",
                 ],  
                 frameDelay:12  ,
                 currentFrame: 0, 
@@ -445,10 +445,10 @@ class BossBrick extends Brick {
             },
             breaking: {
                 frames: [
-                    "./images/enemy/Boss/hit1.webp",
-                    "./images/enemy/Boss/hit2.webp",
-                    "./images/enemy/Boss/hit3.webp",
-                    "./images/enemy/Boss/hit4.webp",
+                    "./images/enemy/boss/hit1.webp",
+                    "./images/enemy/boss/hit2.webp",
+                    "./images/enemy/boss/hit3.webp",
+                    "./images/enemy/boss/hit4.webp",
                     "./images/enemy/break1.webp", "./images/enemy/break2.webp", "./images/enemy/break3.webp"
                 ],
                 frameDelay: 5,
