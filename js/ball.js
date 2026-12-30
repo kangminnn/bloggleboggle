@@ -77,7 +77,7 @@ class Ball extends Moveable {
         if (this.isAppearing) {
             this.appearTimer++;
 
-            if (this.appearTimer % 10 === 0) { // 5프레임마다 한 장씩 넘기기
+            if (this.appearTimer % 10 === 0) { // 10프레임마다 한 장씩 넘기기
                 this.appearIndex++;
 
                 if (this.appearIndex >= this.appearFrames.length) {
@@ -195,9 +195,9 @@ function checkCollision(balls, ball, paddle, bricks, x) {
                         getItem(brick.x, brick.y, balls, paddle, bricks);
                     }
                 }
-                else{   // 체력 1인 브릭에 히트
+                else{   // 체력 1인 브릭에 히트하거나, 폭탄 공으로 특수 브릭을 한 번에 깬 경우
                     brick.remove();
-                    paddle.score += 100;  //점수 추가
+                    paddle.score += (brick instanceof StrongBrick || brick instanceof BombBrick) ? 200 : 100;  //점수 추가
                     getItem(brick.x, brick.y, balls, paddle, bricks);
                 }
                 

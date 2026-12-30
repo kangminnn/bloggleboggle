@@ -117,7 +117,7 @@ function stageSelector(){
         showStageIntro(stageSelected, initStage2);
     else if(stageSelected == 3)
         showStageIntro(stageSelected, initStage3);
-    // 무한 모드
+    // 보스 모드
     else if(stageSelected == 4){
         showStageIntro(stageSelected, initStage4);
     }
@@ -149,7 +149,7 @@ function customKeyDown(e){
             break;
 
         case "ArrowDown":
-            if(custom_Selector < 3){
+            if(custom_Selector < 2){
                 custom_Selector++;
                 playSound(sounds.select);
                 drawCustomizing();

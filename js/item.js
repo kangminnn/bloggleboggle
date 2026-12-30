@@ -6,7 +6,7 @@ let items = [];
 class Item extends Moveable {
     constructor(x, y, z, width, height, type, balls, paddle, bricks) {
         super(x, y, z, width, height);
-        this.type = typename[type]; // 아이템 종류 (예: 'speedUp', 'multiBall' 등)
+        this.type = typename[type]; // 아이템 종류 (예: 'gaji', 'clock' 등)
         this.active = true;
         this.balls = balls;
         this.paddle = paddle;

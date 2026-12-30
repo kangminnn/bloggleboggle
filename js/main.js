@@ -79,7 +79,7 @@ function init(){
     bricks2 = [];
     items = [];
     itemPercent = 80;
-    isGameover = false;
+    isGameOver = false;
     isShowScore = true; // 블럭이 부서질때 점수를 표시하는지
 
     // 키 입력 초기화
@@ -93,9 +93,11 @@ function init(){
     document.removeEventListener("keydown", playBossSound);
     document.removeEventListener("keydown", nextScene);
     document.removeEventListener("keydown", pressEnter);
+    clearReverse();
     // 소리 끄기
     if(stage == 4) sounds.boss.pause();
     else sounds.bgm.pause();
+    stage = 0;
 
     gameState="MENU";
 }
@@ -150,10 +152,6 @@ function startGame(){
         document.addEventListener("keydown", pressEnter);
         drawCredit();
     }
-    // Exit
-    else if(menuSelect == 5){
-        window.close();
-    }
 }
 
 
@@ -193,13 +191,10 @@ function KeyDown2(e) {
         case "ArrowRight":
             paddle2.rightPressed = true;
             break;
-        case "a":
-            paddle1.leftPressed = true;
-            break;
-        case "d":
-            paddle1.rightPressed = true;
-            break;
     }
+    // 한글 입력, Caps Lock 상태에서도 동작하도록 물리 키(code)로 확인
+    if (e.code === "KeyA") paddle1.leftPressed = true;
+    else if (e.code === "KeyD") paddle1.rightPressed = true;
 }
 function KeyUp2(e) {
     switch (e.key) {
@@ -211,11 +206,7 @@ function KeyUp2(e) {
         case "ArrowRight":
             paddle2.rightPressed = false;
             break;
-        case "a":
-            paddle1.leftPressed = false;
-            break;
-        case "d":
-            paddle1.rightPressed = false;
-            break;
     }
+    if (e.code === "KeyA") paddle1.leftPressed = false;
+    else if (e.code === "KeyD") paddle1.rightPressed = false;
 }

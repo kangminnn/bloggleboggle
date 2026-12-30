@@ -6,7 +6,7 @@ class Brick extends Moveable {
         this.hasCollided = true;
         this.tick = 0;
         this.tickLimit = 60;
-        //시계 아이템 멈
+        //시계 아이템으로 멈춘 상태 관리
         this.isFrozen = false;
         this.freezeDuration = 0;
         this.freezeTimer = 0;
@@ -217,7 +217,6 @@ class StrongBrick extends moveBrick {
     }
 }
 
-//수정됨(전체 수정)
 //stage2 추가 블럭
 /* ---------- BombBrick : 대각선 이동 + 벽 반사 + 600px 제한 ---------- */
 class BombBrick extends Brick {
@@ -609,7 +608,18 @@ class Attack extends Moveable {
     }
 }
 
+let reverseTimer = null;
+
+// 좌우 반전 타이머와 키 입력 해제
+function clearReverse(){
+    clearTimeout(reverseTimer);
+    reverseTimer = null;
+    document.removeEventListener("keydown", RVKeyDown);
+    document.removeEventListener("keyup", RVKeyUp);
+}
+
 function reverse(){
+    clearReverse();     // 반전 중에 다시 맞으면 5초를 새로 시작
     paddle.paddleColor = "Red";
     document.removeEventListener("keydown", KeyDown);
     document.removeEventListener("keyup", KeyUp);
@@ -618,12 +628,11 @@ function reverse(){
     document.addEventListener("keydown", RVKeyDown);
     document.addEventListener("keyup", RVKeyUp);
 
-    setTimeout(() => {
+    reverseTimer = setTimeout(() => {
+        clearReverse();
         paddle.paddleColor = "White";
         document.addEventListener("keydown", KeyDown);
         document.addEventListener("keyup", KeyUp);
-        document.removeEventListener("keydown", RVKeyDown);
-        document.removeEventListener("keyup", RVKeyUp);
         paddle.leftPressed = false;
         paddle.rightPressed = false;
     }, 5000);

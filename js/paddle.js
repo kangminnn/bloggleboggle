@@ -202,7 +202,7 @@ class Paddle extends Moveable {
 
         else{
             img.draw(this.image, charX, charY, this.charWidth, this.charHeight);
-            if(customObject.isEquip){   // 여기부분
+            if(customObject.isEquip){   // 장식 그리기
                 if(this.lastDirection === "left"){
                     img.draw(customObject.custom_img_left, charX, charY, customObject.width, customObject.height);
                 }

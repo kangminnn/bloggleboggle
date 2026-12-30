@@ -22,7 +22,7 @@ function drawMainMenu(){
     img.draw("./images/main_menu/Char2.webp", 400, 300, 250, 231);
 }
 
-let menu_string = ["1P Start", "2P Start", "Customizing", "How To Play", "Credit", "Exit"];
+let menu_string = ["1P Start", "2P Start", "Customizing", "How To Play", "Credit"];
 let credit_string = ["컴퓨터 공학부 202211261 김강민", "컴퓨터 공학부 202411362 임동주", "컴퓨터 공학부 202312341 김도현", "컴퓨터 공학부 202211281 김종민"];
 function drawCredit(){
     context.clearRect(0, 0, canvas.width, canvas.height);
