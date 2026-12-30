@@ -4,6 +4,7 @@ let bricks1 = [];
 let bricks2 = [];
 let isGameOver = false;
 const maxScore = 30000;
+let lastTriggerTime = null;     // 마지막으로 적이 추가된 시각
 
 function init2p() {
 
@@ -25,94 +26,99 @@ function init2p() {
 }
 
 function update2p(timestamp) {
-    //60프레임 기준으로 업데이트
     if (gameState !== "PLAY"){
         return;
     }
-    if (!update2p.lastTime) {
-        update2p.lastTime = timestamp;
-        lastTriggerTime = timestamp;
-    }
-    const deltaTime = timestamp - update2p.lastTime;
-    if (deltaTime >= targetFrameTime) {
-        update2p.lastTime = timestamp - (deltaTime % targetFrameTime);
-        frameCount++;
-
-        if(timestamp - lastTriggerTime >= 8000 && !isGameOver){
-            lastTriggerTime = timestamp;
-            Stage2p();
-        }
-
-        if(paddle1.isDying&&paddle2.isDying){
-            remove(bricks1, balls1);
-            remove(bricks2, balls2);
-            isGameOver = true;
-        }
-        else if(paddle2.life>0&&paddle1.isDying) {
-            remove(bricks1, balls1);
-            remove(bricks2, balls2);
-            paddle2.win();
-            isGameOver = true;
-        }
-        else if(paddle1.life>0&&paddle2.isDying){
-            remove(bricks2, balls2);
-            remove(bricks1, balls1);
-            paddle1.win();
-            isGameOver = true;
-        }
-        else if(paddle1.score >= maxScore && paddle1.score > paddle2.score){
-            paddle1.win();
-            remove(bricks1, balls1);
-            end(paddle2, bricks2, balls2);
-        }
-        else if(paddle2.score >= maxScore && paddle2.score > paddle1.score){
-            paddle2.win();
-            remove(bricks2, balls2);
-            end(paddle1, bricks1, balls1);
-        }
-
-        // 패들 입력 처리
-        if (paddle1.leftPressed) {
-            paddle1.direction = "left";
-            paddle1.lastDirection = "left";
-        } else if (paddle1.rightPressed) {
-            paddle1.direction = "right";
-            paddle1.lastDirection = "right";
-        } else {
-            paddle1.direction = "idle";
-        }
-
-        if (paddle2.leftPressed) {
-            paddle2.direction = "left";
-            paddle2.lastDirection = "left";
-        } else if (paddle2.rightPressed) {
-            paddle2.direction = "right";
-            paddle2.lastDirection = "right";
-        } else {
-            paddle2.direction = "idle";
-        }
-
-        // 충돌 검사
-        balls1.forEach(ball => {checkCollision(balls1, ball, paddle1, bricks1, player1_x);});
-        balls2.forEach(ball => {checkCollision(balls2, ball, paddle2, bricks2, player2_x);});
-
-        context.clearRect(player1_x, 108, 512, 832);
-        context.clearRect(player2_x, 108, 512, 832);
-
-
-        // 게임 오브젝트 업데이트 및 렌더링
-        updateAndRenderGameObjects(timestamp);
-
-        //배경 그리기
-        drawBackground(player1_x, 2);
-        drawBackground(player2_x, 3);
-        drawMachine(player1_x, paddle1);
-        drawMachine(player2_x, paddle2);
-        drawBackgroundText(paddle1.score, paddle1.life, player1_x);
-        drawBackgroundText(paddle2.score, paddle2.life, player2_x);
+    // 인자 없이 호출되면 새로 시작
+    if (timestamp === undefined) {
+        resetGameLoop();
+        lastTriggerTime = null;
+        requestAnimationFrame(update2p);
+        return;
     }
 
+    const alpha = runFixedSteps(timestamp, step2p);
+    render2p(alpha);
     requestAnimationFrame(update2p);
+}
+
+// 게임 로직 한 단계 (초당 60번)
+function step2p(timestamp) {
+    if (lastTriggerTime === null) lastTriggerTime = timestamp;
+
+    if(timestamp - lastTriggerTime >= 8000 && !isGameOver){
+        lastTriggerTime = timestamp;
+        Stage2p();
+    }
+
+    if(paddle1.isDying&&paddle2.isDying){
+        remove(bricks1, balls1);
+        remove(bricks2, balls2);
+        isGameOver = true;
+    }
+    else if(paddle2.life>0&&paddle1.isDying) {
+        remove(bricks1, balls1);
+        remove(bricks2, balls2);
+        paddle2.win();
+        isGameOver = true;
+    }
+    else if(paddle1.life>0&&paddle2.isDying){
+        remove(bricks2, balls2);
+        remove(bricks1, balls1);
+        paddle1.win();
+        isGameOver = true;
+    }
+    else if(paddle1.score >= maxScore && paddle1.score > paddle2.score){
+        paddle1.win();
+        remove(bricks1, balls1);
+        end(paddle2, bricks2, balls2);
+    }
+    else if(paddle2.score >= maxScore && paddle2.score > paddle1.score){
+        paddle2.win();
+        remove(bricks2, balls2);
+        end(paddle1, bricks1, balls1);
+    }
+
+    // 패들 입력 처리
+    if (paddle1.leftPressed) {
+        paddle1.direction = "left";
+        paddle1.lastDirection = "left";
+    } else if (paddle1.rightPressed) {
+        paddle1.direction = "right";
+        paddle1.lastDirection = "right";
+    } else {
+        paddle1.direction = "idle";
+    }
+
+    if (paddle2.leftPressed) {
+        paddle2.direction = "left";
+        paddle2.lastDirection = "left";
+    } else if (paddle2.rightPressed) {
+        paddle2.direction = "right";
+        paddle2.lastDirection = "right";
+    } else {
+        paddle2.direction = "idle";
+    }
+
+    // 충돌 검사
+    balls1.forEach(ball => {checkCollision(balls1, ball, paddle1, bricks1, player1_x);});
+    balls2.forEach(ball => {checkCollision(balls2, ball, paddle2, bricks2, player2_x);});
+
+    updateGameObjects(timestamp);
+}
+
+function render2p(alpha) {
+    context.clearRect(player1_x, 108, 512, 832);
+    context.clearRect(player2_x, 108, 512, 832);
+    renderGameObjects(alpha);
+
+    //배경 그리기
+    drawBackground(player1_x, 2);
+    drawBackground(player2_x, 3);
+    drawMachine(player1_x, paddle1);
+    drawMachine(player2_x, paddle2);
+    drawBackgroundText(paddle1.score, paddle1.life, player1_x);
+    drawBackgroundText(paddle2.score, paddle2.life, player2_x);
 }
 
 

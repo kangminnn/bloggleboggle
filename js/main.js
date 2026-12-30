@@ -11,6 +11,7 @@ let gameState="MENU";
 
 $(document).ready(function () {
     initCanvas();
+    img.preload(getImageList());
     menuSelector();
     document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && gameState !== "MENU") {
@@ -35,12 +36,12 @@ function removeGameObject(object) {
     }
 }
 
-// 게임 오브젝트 업데이트 및 렌더링
-function updateAndRenderGameObjects(timestamp) {
-    // z-index 기준으로 정렬
-    gameObjects.sort((a, b) => a.z - b.z);
+// 게임 오브젝트 업데이트 (초당 60번 고정)
+function updateGameObjects(timestamp) {
+    // 업데이트 중에 객체가 제거돼도 건너뛰지 않도록 복사본을 순회
+    for (const object of [...gameObjects]) {
+        if (!gameObjects.includes(object)) continue;
 
-    for (const object of gameObjects) {
         // 자동 이동 처리
         if (object.autoMove) {
             object.autoMove(timestamp);
@@ -50,12 +51,59 @@ function updateAndRenderGameObjects(timestamp) {
         if (object.update) {
             object.update(timestamp);
         }
-
-        // 렌더링 처리
-        if (object.draw) {
-            object.draw();
-        }
     }
+}
+
+// 게임 오브젝트 렌더링
+// alpha(0~1): 직전 위치와 현재 위치 사이에서 그릴 지점
+function renderGameObjects(alpha) {
+    // z-index 기준으로 정렬
+    gameObjects.sort((a, b) => a.z - b.z);
+
+    for (const object of gameObjects) {
+        if (!object.draw) continue;
+
+        const { x, y } = object;
+        object.x = interpolate(object.prevX, x, alpha);
+        object.y = interpolate(object.prevY, y, alpha);
+        object.draw();
+        object.x = x;
+        object.y = y;
+    }
+}
+
+function interpolate(prev, current, alpha) {
+    // 새로 생겼거나 순간이동한 경우에는 현재 위치에 바로 그림
+    if (prev === undefined || Math.abs(current - prev) > 16) return current;
+    return prev + (current - prev) * alpha;
+}
+
+// 게임 계산은 모니터 주사율과 관계없이 초당 60번 실행
+const maxFrameTime = targetFrameTime * 5;   // 탭을 벗어났다 돌아왔을 때 한꺼번에 몰아서 계산하는 것 방지
+let lastFrameTime = null;
+let accumulator = 0;
+
+function resetGameLoop() {
+    lastFrameTime = null;
+    accumulator = 0;
+}
+
+// 지난 시간만큼 step을 실행하고, 렌더링에 쓸 alpha를 반환
+function runFixedSteps(timestamp, step) {
+    if (lastFrameTime === null) lastFrameTime = timestamp;
+    accumulator += Math.min(timestamp - lastFrameTime, maxFrameTime);
+    lastFrameTime = timestamp;
+
+    while (accumulator >= targetFrameTime && gameState === "PLAY") {
+        accumulator -= targetFrameTime;
+        frameCount++;
+        for (const object of gameObjects) {
+            object.prevX = object.x;
+            object.prevY = object.y;
+        }
+        step(timestamp - accumulator);
+    }
+    return accumulator / targetFrameTime;
 }
 
 function init(){

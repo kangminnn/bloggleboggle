@@ -60,7 +60,7 @@ jQuery를 CDN에서 불러오므로 인터넷 연결이 필요합니다.
 ## 기술
 
 - HTML5 Canvas, JavaScript, jQuery 3.7.1
-- `requestAnimationFrame` 기반 게임 루프 (60fps 제한)
+- `requestAnimationFrame` 기반 게임 루프 (초당 60회 고정 업데이트, 주사율에 맞춘 보간 렌더링)
 - 스프라이트 애니메이션
 - 클래스 상속으로 공, 패들, 적 구현
 

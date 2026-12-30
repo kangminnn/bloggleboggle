@@ -176,76 +176,78 @@ function showStageIntro(n, initFn){
 
 
 function update1p(timestamp) {
-    //60프레임 기준으로 업데이트
     if (gameState !== "PLAY"){
         return;
     }
-    if (!update1p.lastTime) {
-        update1p.lastTime = timestamp;
-    }
-    const deltaTime = timestamp - update1p.lastTime;
-    if (deltaTime >= targetFrameTime) {
-        update1p.lastTime = timestamp - (deltaTime % targetFrameTime);
-        frameCount++;
-
-        //여기에 게임 로직 구현
-        // 패들 입력 처리
-        if (paddle.leftPressed) {
-            paddle.direction = "left";
-            paddle.lastDirection = "left";
-        } else if (paddle.rightPressed) {
-            paddle.direction = "right";
-            paddle.lastDirection = "right";
-        } else {
-            paddle.direction = "idle";
-        }
-
-        // 충돌 검사
-        balls.forEach(ball => {checkCollision(balls, ball, paddle, bricks, player_x);});
-
-        /* ------- Stage 클리어 체크 ------- */
-        if (gameState === "PLAY") {
-            let alive = false;
-            for (const b of bricks) {
-                if (b.active) { alive = true; break;}
-            }
-            if (!alive && !paddle.isDying) {               // 모든 벽돌이 제거됨
-                if(stage === 0){
-                    showStageIntro(++stage, initStage1);
-                }else if(stage === 1){
-                    showStageIntro(++stage, initStage2);
-                }else if(stage === 2){
-                    showStageIntro(++stage, initStage3);
-                }else if(stage === 3){
-                    showStageIntro(++stage, initStage4);
-                    document.removeEventListener("keydown", playNormalSound);
-                    sounds.bgm.pause();
-                }else{                        // Stage 4까지 끝!
-                    gameState="CLEAR";
-                    gameObjects.length = 0;
-                    document.removeEventListener("keydown", playBossSound);
-                    sounds.boss.pause();
-                    drawGameClear();
-                }
-            }
-        }
-
-        context.clearRect(player_x, 108, 512, 832);
-
-
-        // 게임 오브젝트 업데이트 및 렌더링
-        updateAndRenderGameObjects(timestamp);
-
-        //배경 그리기
-        if(gameState==="PLAY"){
-            drawBackground(player_x, stage);
-            drawMachine(player_x, paddle);
-            drawBackgroundText(paddle.score, paddle.life, player_x);
-        }
-        
+    // 인자 없이 호출되면 새로 시작
+    if (timestamp === undefined) {
+        resetGameLoop();
+        requestAnimationFrame(update1p);
+        return;
     }
 
+    const alpha = runFixedSteps(timestamp, step1p);
+    if (gameState !== "PLAY") return;   // 스테이지 클리어
+
+    render1p(alpha);
     requestAnimationFrame(update1p);
+}
+
+// 게임 로직 한 단계 (초당 60번)
+function step1p(timestamp) {
+    // 패들 입력 처리
+    if (paddle.leftPressed) {
+        paddle.direction = "left";
+        paddle.lastDirection = "left";
+    } else if (paddle.rightPressed) {
+        paddle.direction = "right";
+        paddle.lastDirection = "right";
+    } else {
+        paddle.direction = "idle";
+    }
+
+    // 충돌 검사
+    balls.forEach(ball => {checkCollision(balls, ball, paddle, bricks, player_x);});
+
+    /* ------- Stage 클리어 체크 ------- */
+    if (gameState === "PLAY") {
+        let alive = false;
+        for (const b of bricks) {
+            if (b.active) { alive = true; break;}
+        }
+        if (!alive && !paddle.isDying) {               // 모든 벽돌이 제거됨
+            if(stage === 0){
+                showStageIntro(++stage, initStage1);
+            }else if(stage === 1){
+                showStageIntro(++stage, initStage2);
+            }else if(stage === 2){
+                showStageIntro(++stage, initStage3);
+            }else if(stage === 3){
+                showStageIntro(++stage, initStage4);
+                document.removeEventListener("keydown", playNormalSound);
+                sounds.bgm.pause();
+            }else{                        // Stage 4까지 끝!
+                gameState="CLEAR";
+                gameObjects.length = 0;
+                document.removeEventListener("keydown", playBossSound);
+                sounds.boss.pause();
+                drawGameClear();
+            }
+        }
+    }
+    if (gameState !== "PLAY") return;
+
+    updateGameObjects(timestamp);
+}
+
+function render1p(alpha) {
+    context.clearRect(player_x, 108, 512, 832);
+    renderGameObjects(alpha);
+
+    //배경 그리기
+    drawBackground(player_x, stage);
+    drawMachine(player_x, paddle);
+    drawBackgroundText(paddle.score, paddle.life, player_x);
 }
 
 

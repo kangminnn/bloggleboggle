@@ -5,6 +5,12 @@
     font-style: normal;
 }
 
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #363636;     /* 배경 이미지 테두리와 같은 색 */
+}
+
 canvas {
     image-rendering: pixelated;
     position: absolute;
@@ -12,7 +18,9 @@ canvas {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 1920px;
-    height: 1080px;
+    /* 16:9 비율을 유지하면서 창 안에 다 보이는 가장 큰 크기 */
+    width: min(100vw, calc(100vh * 16 / 9));
+    aspect-ratio: 16 / 9;
     background-image: url("../images/background.webp");
+    background-size: 100% 100%;
 }

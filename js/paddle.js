@@ -195,6 +195,7 @@ class Paddle extends Moveable {
         } 
         else if (this.isWinning) {
             img.draw(this.winImages[this.winIndex], charX - 20, charY - 32, 70, 70);
+            img.draw("./images/winner.webp", this.xx + 117, 300, 288,224);
         } 
         else if (this.isStun) {
             img.draw(this.stunImages[this.stunIndex], charX - 20, charY - 32, 70, 70); // 확대
@@ -228,7 +229,6 @@ class Paddle extends Moveable {
     }
 
     win(){
-        img.draw("./images/winner.webp", this.xx + 117, 300, 288,224);
         this.isWinning = true;
     }
 

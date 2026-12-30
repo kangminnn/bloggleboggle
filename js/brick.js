@@ -52,6 +52,9 @@ class Brick extends Moveable {
     }
 
     updateAnimation() {
+        // 점수 표시가 위로 떠오르는 정도
+        if (this.currentAnimation === "breaking" && this.tick < this.tickLimit) this.tick++;
+
         const animation = this.animations[this.currentAnimation];
         if (animation && animation.frames.length > 1) {
             animation.frameTimer++;
@@ -88,7 +91,6 @@ class Brick extends Moveable {
             img.draw(this.image, Math.floor(this.x), Math.floor(this.y), this.width, this.height);
             if(this.currentAnimation === "breaking" && this.tick < this.tickLimit && isShowScore){
                 img.draw(paddle2 ? (this.x < 960 ? "./images/scores/1p_100p.webp" : "./images/scores/2p_100p.webp") : "./images/scores/1p_100p.webp", Math.floor(this.x - this.width/2), Math.floor(this.y - this.tick * 2), 64, 64);
-                this.tick++;
             }
         }
 
@@ -210,7 +212,6 @@ class StrongBrick extends moveBrick {
             img.draw(this.image, Math.floor(this.x), Math.floor(this.y), this.width, this.height);
             if(this.currentAnimation === "breaking" && this.tick < this.tickLimit && isShowScore){
                 img.draw(paddle2 ? (this.x < 960 ? "./images/scores/1p_200p.webp" : "./images/scores/2p_200p.webp") : "./images/scores/1p_200p.webp", Math.floor(this.x - this.width/2), Math.floor(this.y - this.tick * 2), 64, 64);
-                this.tick++;
             }
         }
 
@@ -318,7 +319,6 @@ class BombBrick extends Brick {
       img.draw(this.image, this.x|0, this.y|0, this.width, this.height);
       if(this.currentAnimation === "breaking" && this.tick < this.tickLimit && isShowScore){
         img.draw(paddle2 ? (this.x < 960 ? "./images/scores/1p_200p.webp" : "./images/scores/2p_200p.webp") : "./images/scores/1p_200p.webp", this.x|0, (this.y- this.tick)|0 , 64, 64);
-        this.tick++;
     }
     }
 
@@ -403,7 +403,6 @@ class HideBrick extends moveBrick {
     img.draw(this.image, this.x | 0, this.y | 0, this.width, this.height, this.alpha);
     if(this.currentAnimation === "breaking" && this.tick < this.tickLimit && isShowScore){
         img.draw(paddle2 ? (this.x < 960 ? "./images/scores/1p_100p.webp" : "./images/scores/2p_100p.webp") : "./images/scores/1p_100p.webp", Math.floor(this.x - this.width/2), Math.floor(this.y - this.tick * 2), 64, 64);
-        this.tick++;
     }
   }
 }
