@@ -68,14 +68,16 @@ jQuery를 CDN에서 불러오므로 인터넷 연결이 필요합니다.
 
 | 파일 | 역할 |
 |---|---|
-| `main.js` | 초기화, 키 입력, 객체 업데이트 |
-| `menu.js` | 메뉴, 스테이지 선택, 커스터마이징 |
-| `1p.js` / `2p.js` | 모드별 진행 |
-| `ball.js` | 공, 충돌 처리 |
-| `paddle.js` | 패들, 캐릭터 |
-| `brick.js` | 적, 보스 |
-| `item.js` | 아이템 |
-| `draw.js`, `img.js`, `sound.js` | 화면, 이미지, 소리 |
+| `js/main.js` | 초기화, 키 입력, 객체 업데이트 |
+| `js/menu.js` | 메뉴, 스테이지 선택, 커스터마이징 |
+| `js/1p.js` / `js/2p.js` | 모드별 진행 |
+| `js/ball.js` | 공, 충돌 처리 |
+| `js/paddle.js` | 패들, 캐릭터 |
+| `js/brick.js` | 적, 보스 |
+| `js/item.js` | 아이템 |
+| `js/draw.js`, `js/img.js`, `js/sound.js` | 화면, 이미지, 소리 |
+| `css/style.css` | 스타일 |
+| `images/`, `sounds/` | 이미지, 소리 파일 |
 
 ## 팀원
 
